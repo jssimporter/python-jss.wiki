@@ -1,5 +1,5 @@
 ###Table of Contents
-* [[Home]]
+* [[Introduction|Home]]
 * [[Configuration]]
 * [[Basic Usage]]
 * [[Data Validation]]
