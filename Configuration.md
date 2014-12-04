@@ -32,7 +32,7 @@ Configure Distribution Points and Distribution Servers:
 =================
 Casper supports a few different means for handling package and script files:
 - "File Share Distribution Points" corresponds to AFP and SMB mountable shares.
-- "JDS Instances" are Jamf Distribution Servers, which store files in a database, and are not mountable (i.e., must be interacted with via HTML POSTs)
+- "JDS Instances" are Jamf Distribution Servers, which store files in a database, and are not mountable (i.e., must be interacted with via HTML POSTs to the JSS).
 - "Cloud Distribution Point", which is currently unsupported by python-jss. (Coming as soon as I can set up a testing situation).
 
 The JSS stores all of the information about your "File Share Distribution Points" in an API object named, appropriately "DistributionPoints". These repositories contain the packages and scripts that are deployed with policies, and are normally managed with the Casper Admin application.
@@ -41,17 +41,19 @@ JDS types have no corresponding API object, and are usually managed with the web
 
 python-jss includes classes to help work with these different repositories. When you create a JSS object, it includes a DistributionPoints object to delegate, named .distribution_points. e.g. ```my_jss.distribution_points```, to delegate file operations to. While you can always instantiate a DistributionPoints object (made up of DistributionPoint objects), or even set up individual DP's, it's probably easiest to use this delegated approach.
 
-For this to be useful, you'll have to include some extra information in your ```com.github.sheagcraig.python-jss.plist``` file. Add a key ```repos```, with an array as its value. The array should contain dictionaries containing connection information for each DP you wish to include. It should look simlar to this: 
+For this to be useful, you'll have to include some extra information in your ```com.github.sheagcraig.python-jss.plist``` file. Add a key ```repos```, with an array as its value. The array should contain dictionaries containing connection information for each DP you wish to include. Here are examples of each type of repo: 
 ```
 	<key>repos</key>
 	<array>
 		<dict>
+			<!-- Auto-configured AFP or SMB repo -->
 			<key>name</key>
 			<string>Repo1</string>
 			<key>password</key>
 			<string>xyzzy</string>
 		</dict>
 		<dict>
+			<!-- Explicitly configured SMB repo -->
 			<key>name</key>
 			<string>Repo2</string>
 			<key>URL</key>
@@ -66,6 +68,26 @@ For this to be useful, you'll have to include some extra information in your ```
 			<string>DarthHelmet</string>
 			<key>password</key>
 			<string>abc123</string>
+		</dict>
+		<dict>
+			<!-- Explicitly configured AFP repo -->
+			<key>name</key>
+			<string>Repo2</string>
+			<key>URL</key>
+			<string>repo.mydomain.org</string>
+			<key>type</key>
+			<string>AFP</string>
+			<key>share_name</key>
+			<string>Jamf</string>
+			<key>username</key>
+			<string>DarthHelmet</string>
+			<key>password</key>
+			<string>abc123</string>
+		</dict>
+		<dict>
+			<!-- JDS -->
+			<key>type</key>
+			<string>JDS</string>
 		</dict>
 	</array>
 ```
@@ -93,10 +115,7 @@ At this time, if you are not using the auto-configuration method, the following 
 	- username (rw user)
 	- password
 - JDS
-	- URL
 	- type='JDS'
-	- username (rw user)
-	- password
 
 Please see the Repository subclass' docstrings for a list of required arguments and information for you using them.
 
