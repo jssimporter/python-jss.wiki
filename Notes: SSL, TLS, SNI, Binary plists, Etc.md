@@ -1,4 +1,4 @@
-SSL Errors:
+SSL/TLS Errors:
 =================
 SSL is a mess in python 2.
 
