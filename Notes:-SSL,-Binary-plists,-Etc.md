@@ -1,5 +1,17 @@
 SSL Errors:
 =================
+SSL is a mess in python 2.
+
+If you are having issues with your SSL or TLS setup, there are a few things you may want to experiment with.
+
+First, Jamf is now disabling SSL entirely in versions of Casper greater than 9.61 in favor of TLS.
+
+If you'd prefer to stop checking certificates, use the ```JSS()``` parameter ```ssl_verify```, set to ```False```, to disable.
+
+If you are using a certificate that causes a lot of warnings to pop up every time you do a request, there's a ```suppress_warnings``` parameter to ```JSS``` that disables urllib3's warnings. Obviously, this is a dangerous thing to do.
+
+SNI:
+=================
 Requests is in the process of integrating changes to urllib3 to support Server
 Name Indication ('SNI') for python 2.x versions. If you are requesting SSL
 verification (which is on by default in python-jss), _and_ your JSS uses SNI,
