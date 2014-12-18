@@ -3,4 +3,4 @@
 * [[Configuration]]
 * [[Basic Usage]]
 * [[Data Validation]]
-* [[Notes: SSL, Binary Plists, Etc]]
+* [[Notes: SSL, TLS, SNI, Binary Plists, Etc]]
