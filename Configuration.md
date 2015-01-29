@@ -4,7 +4,7 @@ The JSS class represents a Casper JSS, and provides methods to delegate access t
 
 The JSS class can be hand-configured, supplying all of the information as parameters to the constructor, but it also can pull information from a preferences file to greatly simplify connecting. The recommended means for configuring a JSS object in python-jss is to instantiate a JSSPrefs object.
 
-Please note: There are a number of additional parameters for a JSS object that must be passed as arguments. Please see (https://github.com/sheagcraig/python-jss/wiki/Notes%3A-SSL%2C-TLS%2C-SNI%2C-Binary-plists%2C-Etc)
+Please note: There are a number of additional parameters for a JSS object that must be passed as arguments. Please see [Notes: SSL, TLS, SNI, Binary Plists, Etc](https://github.com/sheagcraig/python-jss/wiki/Notes%3A-SSL%2C-TLS%2C-SNI%2C-Binary-plists%2C-Etc)
 
 Supplying Credentials to the JSSPrefs object:
 =================
