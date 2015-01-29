@@ -4,6 +4,8 @@ The JSS class represents a Casper JSS, and provides methods to delegate access t
 
 The JSS class can be hand-configured, supplying all of the information as parameters to the constructor, but it also can pull information from a preferences file to greatly simplify connecting. The recommended means for configuring a JSS object in python-jss is to instantiate a JSSPrefs object.
 
+Please note: There are a number of additional parameters for a JSS object that must be passed as arguments.
+
 Supplying Credentials to the JSSPrefs object:
 =================
 You need a user account with API privileges on your JSS to connect and do anything useful. It is recommended that you create a user specifically for API access, with only the privileges required for the task at hand. For testing purposes, a fully-enabled admin account is fine, but for production, permissions should be finely controlled.
