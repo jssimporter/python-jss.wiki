@@ -138,3 +138,17 @@ On a JDS, when you ```JDS.copy()```, if you don't specify an ```id_``` number as
 The second difference is in the ```exists()``` method. For AFP/SMB, it is pretty simple to just see if the file is present. On a JDS, it becomes more complicated. There is no officially documented way to see if a file is present. So the ```exists()``` method looks for a ```jss.Package``` or ```jss.Script``` object with a matching filename and assumes that the associated file is in the database. Of course, this isn't necessarily true, especially if you're monkeying around with python-jss, so there's an ```exists_using_casper``` method that uses the casper module of python-jss to check the undocumented casper.jxml results for proof of a file's existence and whether it has synced to all JDS children.
 
 Finally, the ```mount``` and ```umount``` methods obviously don't apply to JDS'.
+
+JSS "Migration" and Scripts
+===========================
+Casper can be "migrated", meaning all of the scripts previously existing as files on File Share Distribution Points are migrated into the database. The files are no longer kept, and future scripts will be records in the database. This also enables the web script editor. python-jss' default behavior is to assume that your JSS has *not* been migrated, meaning specifically that Scripts copied to an AFP or SMB distribution point are literally files copied to those mounted shares.
+
+However, if you use an AFP or SMB distribution point and wish to copy scripts, *and* you have migrated your JSS, you need to specify that migration has occurred.
+
+There are two ways to do this:
+- When creating a ```jss.JSS()``` object, specify the parameter ```jss_migrated=True```.
+- After creation, toggle the value as needed. eg:
+```
+>>> j = jss.JSS(jssPrefs)
+>>> j.jss_migrated = True
+```
