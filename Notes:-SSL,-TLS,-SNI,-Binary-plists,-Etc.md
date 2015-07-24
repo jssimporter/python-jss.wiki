@@ -3,10 +3,10 @@ Advanced Arguments for the JSS object:
 The complete list of arguments for the jss can always be seen by ```dir(jss.JSS)``` in the interpreter.
 
 The "extra" arguments are:
-- ```ssl_verify```: Bool indicating whether to verify SSL traffic. See below.
-- ```verbose```: Bool. At the moment doesn't do much more than add in HTML responses to actual API calls.
-- ```jss_migrated```: Bool. Indicates whether the JSS has been "migrated". This primarily effects whether scripts are copied like files, or posted to the JSS' database. For this to work, ```jss_migrated=True``` must be set, and you must have a configured SMB/AFP DP(s). See the [Configuration](https://github.com/sheagcraig/python-jss/wiki/Configuration) section for more info.
-- ```suppress_warnings```: Bool. Disables urllib3 warnings. Disable at your own risk!
+- `ssl_verify`: Bool indicating whether to verify SSL traffic. See below.
+- `verbose`: Bool. At the moment doesn't do much more than add in HTML responses to actual API calls.
+- `jss_migrated`: Bool. Indicates whether the JSS has been "migrated". This primarily effects whether scripts are copied like files, or posted to the JSS' database. For this to work, `jss_migrated=True` must be set, and you must have a configured SMB/AFP DP(s). See the [Configuration](https://github.com/sheagcraig/python-jss/wiki/Configuration) section for more info.
+- `suppress_warnings`: Bool. Defaults to `True`. Disables urllib3 warnings. Enable if you would like to see!
 
 SSL/TLS Errors:
 =================
