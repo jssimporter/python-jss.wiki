@@ -36,6 +36,7 @@ Casper supports a few different means for handling package and script files:
 - "File Share Distribution Points" corresponds to AFP and SMB mountable shares.
 - "JDS Instances" are Jamf Distribution Servers, which store files in a database, and are not mountable (i.e., must be interacted with via HTML POSTs to the JSS).
 - "Cloud Distribution Point", which is currently unsupported by python-jss. (Coming as soon as I can set up a testing situation).
+- "Local Repositories" are file shares mounted on your system. They can be on the actual drive, or mounted through some other means, as long as you can access them through the file system.
 
 The JSS stores all of the information about your "File Share Distribution Points" in an API object named, appropriately "DistributionPoints". These repositories contain the packages and scripts that are deployed with policies, and are normally managed with the Casper Admin application.
 
@@ -91,10 +92,20 @@ For this to be useful, you'll have to include some extra information in your ```
 			<key>type</key>
 			<string>JDS</string>
 		</dict>
+		<dict>
+			<!-- CDP -->
+			<key>type</key>
+			<string>CDP</string>
+		</dict>
+		<dict>
+			<!-- Locally available directory -->
+			<key>type</key>
+			<string>Local</string>
+		</dict>
 	</array>
 ```
 
-Notice two alternate forms for defining distribution points. The first uses just a name and a password. For SMB and AFP shares, the remaining connection information can be pulled from the JSS. ```name``` corresponds to the name field on the JSS Computer Management->File Share Distribution Points->Display Name field.
+Notice two alternate forms for defining distribution points. The first uses just a name and a password. For SMB and AFP shares, the remaining connection information can be pulled from the JSS. ```name``` corresponds to the name field on the JSS Computer Management->File Share Distribution Points->Display Name field. This is the preferred means for configuring things, as it is resilient to changes at the JSS level.
 
 However, you may also specify the complete set of connection information. If you only specify ```name``` and ```password```, python-jss will assume you want to auto-configure an AFP or SMB share. All other DP types must be fully-configured. 
 
@@ -118,6 +129,10 @@ At this time, if you are not using the auto-configuration method, the following 
 	- password
 - JDS
 	- type='JDS'
+- CDP
+	- type='CDP'
+- LocalRepository
+	- type='Local'
 
 Please see the Repository subclass' docstrings for a list of required arguments and information for you using them.
 
