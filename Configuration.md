@@ -101,6 +101,10 @@ For this to be useful, you'll have to include some extra information in your ```
 			<!-- Locally available directory -->
 			<key>type</key>
 			<string>Local</string>
+			<key>mount_point</key>
+			<string>/Users/Shared/my_local_repo</string>
+			<key>share_name</key>
+			<string>LocalRepo</string>
 		</dict>
 	</array>
 ```
@@ -133,6 +137,8 @@ At this time, if you are not using the auto-configuration method, the following 
 	- type='CDP'
 - LocalRepository
 	- type='Local'
+	- mount_point
+	- share_name
 
 Please see the Repository subclass' docstrings for a list of required arguments and information for you using them.
 
