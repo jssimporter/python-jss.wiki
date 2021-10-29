@@ -1,6 +1,12 @@
 # python-jss
 
-## Introduction:
+## Important Notice
+
+`python-jss` is in basic maintenance mode. For the time being, I will attempt to fix anything that breaks as a result of changes to the Jamf Pro Classic API, but feature requests will not be considered. If you are new to AutoPkg and considering using `python-jss` for the first time, please instead consider the [python-jamf](https://github.com/univ-of-utah-marriott-library-apple/python-jamf) project from the University of Utah Marriot Library instead. Before fully deprecating python-jss, I will provide 12 months' notice.
+
+- Graham Pugh, 2021-10-29
+
+## Introduction
 This project aims to offer simple, elegant, pythonic access to the Jamf Casper JSS API.
 
 Jamf provides access to the JSS and most of its object types through a REST
