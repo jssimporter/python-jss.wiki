@@ -1,6 +1,8 @@
 ### Table of Contents
 * [[Important Notice|Home]]
-* [[Introduction|Home]]
+
+### Archived instructions
+* [[Introduction]]
 * [[Configuration]]
 * [[Basic Usage]]
 * [[Data Validation]]
