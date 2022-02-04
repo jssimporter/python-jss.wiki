@@ -1,7 +1,7 @@
-### Table of Contents
-* [[Important Notice|Home]]
+## Important
+* [[Deprecation Notice|Home]]
 
-### Archived instructions
+## Archived instructions
 * [[Introduction]]
 * [[Configuration]]
 * [[Basic Usage]]
